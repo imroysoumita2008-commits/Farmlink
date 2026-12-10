@@ -10,7 +10,7 @@ import {
 /* ------------------------------ settings ------------------------------ */
 // Backend address. To test against your own server, set window.FARMLINK_API before this file loads,
 // or run in the browser console:  localStorage.setItem("fl_api", "http://localhost:8000")
-const DEFAULT_API = "https://farmlink-blush-two.vercel.app";
+const DEFAULT_API = "https://farmlink-rose.vercel.app";
 export const API_BASE = (() => {
   try { return (window.FARMLINK_API || localStorage.getItem("fl_api") || DEFAULT_API).replace(/\/+$/, ""); }
   catch { return DEFAULT_API; }
