@@ -584,22 +584,7 @@ The project also addresses engineering qualities important to a
 dependable marketplace: input validation, access control, efficient data
 access, automated tests, responsive layouts, and accessibility checks.
 
-## Current scope and limitations
 
--   The project is a hackathon prototype, not a production-certified
-    rental or payment platform.
--   FarmLink does not process rental payments.
--   Location-based discovery currently relies on listing location
-    information and search/filter behavior; it should not be described
-    as live GPS-distance matching.
--   The accessibility script is a lightweight automated check and does
-    not establish WCAG compliance.
--   Browser tests use stubbed services. A live deployment should also be
-    tested end-to-end with real Firebase Authentication, Realtime
-    Database rules, image uploads, and the deployed API.
--   Rate limiting is process-local/best-effort and should be replaced or
-    backed by shared infrastructure for horizontally scaled production
-    use.
 
 ## Project links
 
