@@ -1,0 +1,24 @@
+/* a11y.css - shared accessibility rules (WCAG 2.2 AA). Loaded last on every page so it wins over page styles.
+   It changes no layout and no brand colours except where a colour failed the 4.5:1 text contrast minimum. */
+:root{--muted:#59635b}                                   /* was #758078 (about 4:1 on white); now above 6:1 */
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:8px;top:-60px;z-index:100;background:#183d2b;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:8px}
+/* visible keyboard focus everywhere (pages used outline:none) */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible,summary:focus-visible{outline:3px solid #1b5fd1!important;outline-offset:2px!important;box-shadow:0 0 0 5px #fff!important}
+main:focus{outline:none}
+/* touch targets: at least 24x24 CSS px (WCAG 2.2 target size) */
+.iconbtn,.heart,.modal .close,.icon-btn,.avatar{min-width:24px;min-height:24px}
+.modal .close{width:44px!important;height:44px!important}
+.status{color:#1d3a2a}
+.tag{background:#fff;color:#183d2b}
+::placeholder{color:#5f6b63;opacity:1}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+/* reflow at 320px / 400% zoom: let grid children shrink and long words wrap instead of forcing sideways scrolling */
+.grid>*,.category{min-width:0}
+.category strong,.equipbody h3,.rowmain h3{overflow-wrap:anywhere}
+.nav-btn.active,.nav-btn.active small,.nav-btn.active .nav-icon{color:#06758d!important}
+.visual-caption{background:linear-gradient(to top,rgba(20,45,32,.85),rgba(20,45,32,0));padding-top:28px}

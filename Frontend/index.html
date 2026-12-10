@@ -1,1 +1,629 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183d2b">
+<title>FarmLink — Farming Together</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#183d2b;
+  --green2:#285c3d;
+  --light:#eaf1e9;
+  --cream:#f5f4ed;
+  --orange:#e6a34a;
+  --text:#1e3025;
+  --muted:#788479;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+}
+button,a{font:inherit}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:0}
+.container{width:min(1160px,92%);margin:auto}
+
+/* Header */
+header{
+  height:76px;
+  display:flex;
+  align-items:center;
+  background:rgba(245,244,237,.95);
+  border-bottom:1px solid #e5e7df;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:Manrope,sans-serif;
+  font-size:22px;
+  font-weight:800;
+  color:var(--green);
+}
+.logo-icon{
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  background:var(--green);
+  color:white;border-radius:12px;
+  font-size:20px;
+}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:14px;font-weight:600;color:#647168}
+.nav-links a:hover{color:var(--green)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{
+  padding:12px 19px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:14px;
+  transition:.2s;
+}
+.btn-outline{
+  background:transparent;
+  color:var(--green);
+  border:1px solid #bdc9bd;
+}
+.btn-primary{background:var(--green);color:white}
+.btn-primary:hover{background:var(--green2);transform:translateY(-1px)}
+.btn-outline:hover{background:var(--light)}
+.menu-btn{display:none;background:none;font-size:25px;color:var(--green)}
+
+/* Hero */
+.hero{padding:76px 0 70px;overflow:hidden}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:55px;
+  align-items:center;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 13px;
+  background:#e7eee5;
+  color:var(--green2);
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.5px;
+  margin-bottom:23px;
+}
+.eyebrow span{width:7px;height:7px;background:#64a16c;border-radius:50%}
+h1{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(42px,5.4vw,68px);
+  line-height:1.09;
+  letter-spacing:-2.8px;
+  color:var(--green);
+  margin-bottom:22px;
+}
+h1 em{font-style:normal;color:#72946f}
+.hero-copy{
+  max-width:510px;
+  font-size:16px;
+  line-height:1.8;
+  color:#566159;
+  margin-bottom:30px;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-actions .btn{padding:15px 22px}
+.hero-note{font-size:12px;color:#5d695f;margin-top:18px}
+
+/* Hero visual */
+.hero-visual{
+  position:relative;
+  min-height:420px;
+  border-radius:28px;
+  background:#dce8d8;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero-photo{
+  width:100%;height:100%;
+  position:absolute;inset:0;
+  object-fit:cover;
+}
+.visual-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(17,47,30,.7),transparent 65%);
+}
+.visual-caption{
+  position:absolute;
+  bottom:25px;left:25px;right:25px;
+  color:white;
+}
+.visual-caption small{opacity:.8;font-weight:600}
+.visual-caption h3{
+  font-family:Manrope,sans-serif;
+  font-size:25px;margin-top:5px;
+}
+.floating-card{
+  position:absolute;
+  top:24px;left:-18px;
+  background:white;
+  padding:15px 18px;
+  border-radius:14px;
+  box-shadow:0 12px 35px #1a39221c;
+  display:flex;align-items:center;gap:12px;
+}
+.float-icon{
+  width:40px;height:40px;
+  display:grid;place-items:center;
+  background:#eaf1e9;border-radius:12px;font-size:20px;
+}
+.floating-card strong{display:block;font-size:13px}
+.floating-card small{font-size:11px;color:var(--muted)}
+
+/* Sections */
+section{padding:75px 0}
+.section-head{text-align:center;max-width:650px;margin:0 auto 42px}
+.section-tag{
+  color:#4a6b46;font-size:12px;
+  font-weight:800;letter-spacing:1.3px;
+  text-transform:uppercase;margin-bottom:12px;
+}
+.section-head h2{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(28px,4vw,40px);
+  color:var(--green);
+  letter-spacing:-1px;
+  margin-bottom:13px;
+}
+.section-head p{color:var(--muted);line-height:1.7;font-size:15px}
+
+/* Audience */
+.audience{background:#edf1e9}
+.audience-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px
+}
+.audience-card{
+  background:white;border-radius:20px;padding:30px;
+  border:1px solid #e5e9e1;
+}
+.audience-icon{
+  width:52px;height:52px;
+  background:var(--light);
+  display:grid;place-items:center;
+  border-radius:15px;font-size:25px;margin-bottom:20px;
+}
+.audience-card h3{
+  font-family:Manrope,sans-serif;
+  font-size:22px;color:var(--green);margin-bottom:10px
+}
+.audience-card p{color:var(--muted);line-height:1.7;font-size:14px}
+.audience-card ul{list-style:none;margin-top:20px}
+.audience-card li{
+  font-size:13px;font-weight:600;
+  margin:12px 0;color:#526257;
+  display:flex;gap:10px;
+}
+.audience-card li:before{content:"✓";color:#6c9b68;font-weight:900}
+
+/* Categories */
+.categories{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.category{
+  background:white;border:1px solid #e7e9e1;
+  border-radius:16px;padding:23px 18px;
+  transition:.2s;
+}
+.category:hover{transform:translateY(-4px);border-color:#a7bba4}
+.category-icon{font-size:28px;margin-bottom:17px}
+.category h3{font-size:15px;color:var(--green);margin-bottom:6px}
+.category p{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* Steps */
+.steps{background:var(--green);color:white}
+.steps .section-tag{color:#b6d2a8}
+.steps .section-head h2{color:white}
+.steps .section-head p{color:#c0cec1}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.step{text-align:center;padding:10px 15px}
+.step-number{
+  width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#315d40;color:#f9cd86;
+  font-weight:800;margin:0 auto 18px;
+}
+.step h3{font-family:Manrope;font-size:18px;margin-bottom:9px}
+.step p{font-size:13px;line-height:1.7;color:#c0cec1}
+
+/* CTA */
+.cta{padding:75px 0}
+.cta-box{
+  background:#e8eee3;border-radius:25px;
+  padding:48px 25px;text-align:center;
+}
+.cta-box h2{
+  font-family:Manrope;font-size:clamp(27px,4vw,39px);
+  color:var(--green);margin-bottom:12px
+}
+.cta-box p{color:var(--muted);font-size:14px;margin-bottom:25px;line-height:1.7}
+.cta-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+/* Footer */
+footer{background:#132f21;color:#dce7dc;padding:35px 0}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.footer-logo{font-family:Manrope;font-size:19px;font-weight:800}
+.footer-copy{font-size:12px;color:#aab9aa;margin-top:6px}
+.footer-links{display:flex;gap:20px;font-size:12px;color:#c4d0c4}
+
+/* Auth modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:#10291fc9;
+  display:none;align-items:center;justify-content:center;
+  padding:18px;z-index:100;
+}
+.modal-backdrop.show{display:flex}
+.modal{
+  background:white;width:100%;max-width:420px;
+  border-radius:20px;padding:28px;
+  position:relative;max-height:90vh;overflow:auto;
+}
+.modal-close{
+  position:absolute;right:18px;top:15px;
+  background:none;font-size:24px;color:#718074;
+}
+.modal h2{font-family:Manrope;color:var(--green);font-size:25px}
+.modal-sub{font-size:13px;color:var(--muted);margin:8px 0 22px}
+.tabs{display:flex;background:#edf1e9;padding:4px;border-radius:10px;margin-bottom:20px}
+.tabs button{
+  flex:1;padding:10px;background:transparent;
+  border-radius:8px;font-weight:700;color:#718074;
+}
+.tabs button.active{background:white;color:var(--green);box-shadow:0 2px 8px #0000000b}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#405345}
+.field input,.field select{
+  width:100%;padding:13px;border:1px solid #dce3da;
+  border-radius:9px;outline:none;font:inherit;font-size:14px;
+}
+.field input:focus,.field select:focus{border-color:#71946f}
+.submit-btn{width:100%;padding:14px;margin-top:5px}
+.auth-error{color:#b33a32;font-size:12px;margin:10px 0;line-height:1.5}
+.auth-info{font-size:11px;color:#5d695f;margin-top:13px;text-align:center}
+#roleField{display:none}
+.toast{
+  position:fixed;bottom:22px;left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:#183d2b;color:white;
+  padding:13px 19px;border-radius:10px;
+  font-size:13px;opacity:0;pointer-events:none;
+  transition:.25s;z-index:150;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:800px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .hero{padding:50px 0}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-visual{min-height:350px}
+  .floating-card{left:12px}
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .steps-grid{grid-template-columns:1fr;gap:25px}
+}
+@media(max-width:520px){
+  header{height:66px}
+  .logo{font-size:19px}
+  .nav-actions .btn{padding:10px 12px;font-size:12px}
+  .nav-actions .btn-outline{display:none}
+  .hero{padding:43px 0}
+  h1{letter-spacing:-1.8px}
+  .hero-copy{font-size:14px}
+  .hero-visual{min-height:290px;border-radius:20px}
+  .audience-grid{grid-template-columns:1fr}
+  section{padding:58px 0}
+  .categories{gap:10px}
+  .category{padding:17px 13px}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+  .footer-links{flex-wrap:wrap}
+  .cta-box{padding:38px 18px}
+}
+</style>
+<link rel="stylesheet" href="a11y.css">
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">
+      <span class="logo-icon">🌱</span>
+      FarmLink
+    </a>
+
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#community">Community</a>
+      <a href="#categories">Categories</a>
+      <a href="#how">How it works</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn btn-outline" onclick="openAuth('login')">Log in</button>
+      <button class="btn btn-primary" onclick="openAuth('signup')">Join FarmLink</button>
+      <button class="menu-btn" onclick="document.querySelector('#about').scrollIntoView({behavior:'smooth'})">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow"><span></span> A COMMUNITY BUILT FOR FARMING</div>
+
+      <h1>Farming is better when we <em>work together.</em></h1>
+
+      <p class="hero-copy">
+        Find farming equipment, connect with nearby owners, and discover
+        the resources you need. FarmLink brings farmers and equipment
+        owners together in one local community.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="openAuth('signup')">
+          Get started <span>→</span>
+        </button>
+        <a class="btn btn-outline" href="home.html">
+          Continue without Login
+        </a>
+      </div>
+
+      <p class="hero-note">Browse freely. Create an account when you're ready to connect.</p>
+    </div>
+
+    <div class="hero-visual">
+      <img class="hero-photo"
+        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85"
+        alt="Green agricultural fields">
+      <div class="visual-overlay"></div>
+
+      <div class="floating-card">
+        <div class="float-icon">🚜</div>
+        <div>
+          <strong>Find what you need</strong>
+          <small>Connect with local owners</small>
+        </div>
+      </div>
+
+      <div class="visual-caption">
+        <small>GROW TOGETHER</small>
+        <h3>Stronger farming communities.</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="audience" id="community">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">ONE COMMUNITY, TWO SIDES</div>
+      <h2>Made for the people who make farming possible.</h2>
+      <p>Whether you need equipment or have something available, FarmLink helps you connect.</p>
+    </div>
+
+    <div class="audience-grid">
+      <article class="audience-card">
+        <div class="audience-icon">🌾</div>
+        <h3>For Farmers</h3>
+        <p>Find nearby equipment, vehicles, materials and supplies for your farming needs.</p>
+        <ul>
+          <li>Discover equipment from local owners</li>
+          <li>Post what you need</li>
+          <li>Contact owners directly</li>
+          <li>Manage your booking requests</li>
+        </ul>
+      </article>
+
+      <article class="audience-card">
+        <div class="audience-icon">🚜</div>
+        <h3>For Equipment Owners</h3>
+        <p>Make your available equipment and resources easier for nearby farmers to discover.</p>
+        <ul>
+          <li>List available equipment and supplies</li>
+          <li>Reach farmers in your area</li>
+          <li>Receive and manage requests</li>
+          <li>Connect directly with interested farmers</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">EXPLORE FARMING RESOURCES</div>
+      <h2>Find the right resources for your work.</h2>
+      <p>Explore different types of equipment, vehicles, machinery and farming supplies.</p>
+    </div>
+
+    <div class="categories">
+      <article class="category">
+        <div class="category-icon">🚜</div>
+        <h3>Tractors</h3>
+        <p>Tractors and other farming vehicles.</p>
+      </article>
+      <article class="category">
+        <div class="category-icon">🌾</div>
+        <h3>Harvesting</h3>
+        <p>Harvesters, threshers and related machinery.</p>
+      </article>
+      <article class="category">
+        <div class="category-icon">💧</div>
+        <h3>Irrigation</h3>
+        <p>Water pumps and irrigation equipment.</p>
+      </article>
+      <article class="category">
+        <div class="category-icon">🌱</div>
+        <h3>Seeds & Fertilizers</h3>
+        <p>Seeds, fertilizers and farming supplies.</p>
+      </article>
+      <article class="category">
+        <div class="category-icon">🚚</div>
+        <h3>Transport</h3>
+        <p>Trucks, vans, trailers and transport vehicles.</p>
+      </article>
+      <article class="category">
+        <div class="category-icon">⚙️</div>
+        <h3>Machinery</h3>
+        <p>Tillers, seed drills and other machinery.</p>
+      </article>
+      <article class="category">
+        <div class="category-icon">🪵</div>
+        <h3>Materials</h3>
+        <p>Wood, animal feed and other materials.</p>
+      </article>
+      <article class="category">
+        <div class="category-icon">🧰</div>
+        <h3>Other Equipment</h3>
+        <p>Tools and additional farming resources.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps" id="how">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">SIMPLE AND CONNECTED</div>
+      <h2>How FarmLink works</h2>
+      <p>A simple way to discover resources and connect with people nearby.</p>
+    </div>
+
+    <div class="steps-grid">
+      <article class="step">
+        <div class="step-number">01</div>
+        <h3>Discover or Post</h3>
+        <p>Browse available resources or publish a post describing what you need.</p>
+      </article>
+      <article class="step">
+        <div class="step-number">02</div>
+        <h3>Connect</h3>
+        <p>Find relevant people and communicate directly through FarmLink.</p>
+      </article>
+      <article class="step">
+        <div class="step-number">03</div>
+        <h3>Make it Happen</h3>
+        <p>Discuss details, send requests and coordinate with the other person.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Let's grow stronger, together.</h2>
+      <p>Join a community where farmers and equipment owners can find each other.</p>
+      <div class="cta-actions">
+        <button class="btn btn-primary" onclick="openAuth('signup')">Join FarmLink →</button>
+        <a class="btn btn-outline" href="home.html">Explore as Guest</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-logo">🌱 FarmLink</div>
+      <p class="footer-copy">Connecting farming communities.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#categories">Categories</a>
+      <a href="#how">How it works</a>
+      <a href="home.html">Explore</a>
+    </div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-backdrop" id="authModal" onclick="if(event.target===this)closeAuth()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAuth()">×</button>
+    <h2 id="modalTitle">Welcome to FarmLink</h2>
+    <p class="modal-sub" id="modalSubtitle">Sign in to connect with your community.</p>
+
+    <div class="tabs">
+      <button id="loginTab" class="active" onclick="switchAuth('login')">Log in</button>
+      <button id="signupTab" onclick="switchAuth('signup')">Sign up</button>
+    </div>
+
+    <form id="authForm">
+      <div class="field" id="nameField" style="display:none">
+        <label>Full name</label>
+        <input id="fullName" type="text" placeholder="Your name">
+      </div>
+
+      <div class="field" id="roleField">
+        <label>I am a</label>
+        <select id="role">
+          <option value="farmer">Farmer</option>
+          <option value="owner">Equipment owner</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Enter password" minlength="6" required>
+      </div>
+
+      <div class="auth-error" id="authError"></div>
+
+      <button class="btn btn-primary submit-btn" id="submitBtn" type="submit">
+        Log in
+      </button>
+    </form>
+
+    <p class="auth-info">Your account helps you post, message and manage requests.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="index.js"></script>
+
+</body>
+</html>
